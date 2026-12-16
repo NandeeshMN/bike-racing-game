@@ -2,46 +2,211 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Turbo Rider - Bike Racing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Turbo Rider - Arcade Bike Racing</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="game-container">
-    <header>
-      <h1>🏍 TURBO RIDER</h1>
-      <p>Choose your challenge. Own the road.</p>
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">ARCADE</span>
+        <div>
+          <h1>TURBO RIDER</h1>
+          <p class="subtitle">Own the highway. Dodge the traffic.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Toggle Sound" title="Sound ON/OFF">🔊</button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="Open Settings" title="Settings">⚙️</button>
+      </div>
     </header>
-    <section class="hud">
-      <div>SCORE <span id="score">0</span></div>
-      <div>DISTANCE <span id="distance">0 m</span></div>
-      <div>SPEED <span id="speed">0 km/h</span></div>
+
+    <section class="hud" aria-label="Game stats">
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">BEST</span>
+        <span id="bestScore" class="hud-value accent">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">DISTANCE</span>
+        <span id="distance" class="hud-value">0 m</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SPEED</span>
+        <span id="speed" class="hud-value">0 km/h</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">COINS</span>
+        <span id="coins" class="hud-value gold">0</span>
+      </div>
     </section>
-    <div class="game-area">
+
+    <div class="nitro-strip" aria-label="Nitro gauge">
+      <span class="nitro-tag">NITRO</span>
+      <div class="nitro-track">
+        <div id="nitroBar" class="nitro-fill"></div>
+      </div>
+      <span id="nitroStatus" class="nitro-status">READY</span>
+    </div>
+
+    <div class="game-area" id="gameArea">
       <canvas id="gameCanvas" width="500" height="700"></canvas>
+
+      <button id="pauseBtn" class="pause hidden" type="button" aria-label="Pause Game" title="Pause (Esc)">⏸</button>
+
+      <!-- Main Menu Overlay -->
       <div id="menu" class="overlay">
-        <h2>READY TO RACE?</h2><p>Select difficulty</p>
-        <button onclick="startGame('easy')">EASY</button>
-        <button onclick="startGame('medium')">MEDIUM</button>
-        <button onclick="startGame('hard')">HARD</button>
+        <div class="menu-hero">
+          <div class="hero-tag">NITRO STREET EDITION</div>
+          <h2>TURBO RIDER</h2>
+          <p>Select your difficulty and hit the throttle</p>
+        </div>
+
+        <div class="career-pill">
+          <span>🏆 Best: <strong id="menuBestScore">0</strong></span>
+          <span>🛣️ Max Dist: <strong id="menuBestDist">0 m</strong></span>
+          <span>🪙 Coins: <strong id="menuTotalCoins">0</strong></span>
+        </div>
+
+        <div class="difficulty-group" role="radiogroup" aria-label="Difficulty">
+          <button class="diff-btn active" type="button" data-level="easy">
+            <span class="diff-name">EASY</span>
+            <span class="diff-desc">Cruising speed · Light traffic</span>
+          </button>
+          <button class="diff-btn" type="button" data-level="medium">
+            <span class="diff-name">MEDIUM</span>
+            <span class="diff-desc">Fast pace · Dense lanes</span>
+          </button>
+          <button class="diff-btn" type="button" data-level="hard">
+            <span class="diff-name">HARD</span>
+            <span class="diff-desc">Extreme speed · Heavy weaving</span>
+          </button>
+        </div>
+
+        <div class="menu-buttons">
+          <button id="startRaceBtn" class="primary-btn" type="button">START RACE</button>
+          <div class="menu-sub-row">
+            <button id="menuSettingsBtn" class="secondary-btn" type="button">SETTINGS</button>
+            <button id="menuSoundBtn" class="secondary-btn" type="button">SOUND: ON</button>
+          </div>
+        </div>
       </div>
-      <div id="gameOver" class="overlay hidden">
-        <h2>RACE OVER!</h2><p id="finalScore">Score: 0</p>
-        <button onclick="startGame(currentLevel)">RACE AGAIN</button>
-        <button onclick="showMenu()">MAIN MENU</button>
-      </div>
-      <button id="pauseBtn" class="pause hidden" onclick="togglePause()">Ⅱ</button>
+
+      <!-- Pause Overlay -->
       <div id="paused" class="overlay hidden">
-        <h2>PAUSED</h2>
-        <button onclick="togglePause()">RESUME</button>
-        <button onclick="showMenu()">MAIN MENU</button>
+        <div class="modal-card">
+          <h2>RACE PAUSED</h2>
+          <p id="pauseStats" class="modal-sub">Score: 0 · Distance: 0 m</p>
+          <div class="modal-actions">
+            <button id="resumeBtn" class="primary-btn" type="button">RESUME</button>
+            <button id="pauseRestartBtn" class="secondary-btn" type="button">RESTART RACE</button>
+            <button id="pauseSoundBtn" class="secondary-btn" type="button">SOUND: ON</button>
+            <button id="pauseSettingsBtn" class="secondary-btn" type="button">SETTINGS</button>
+            <button id="pauseMenuBtn" class="ghost-btn" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameOver" class="overlay hidden">
+        <div class="modal-card">
+          <div id="newRecordBadge" class="record-badge hidden">NEW BEST SCORE!</div>
+          <h2>RACE OVER!</h2>
+          <p id="finalScore" class="modal-sub">Score: 0 | Distance: 0 m</p>
+          <div class="summary-grid">
+            <div class="summary-box">
+              <span>SCORE</span>
+              <strong id="overScore">0</strong>
+            </div>
+            <div class="summary-box">
+              <span>BEST</span>
+              <strong id="overBest">0</strong>
+            </div>
+            <div class="summary-box">
+              <span>DISTANCE</span>
+              <strong id="overDist">0 m</strong>
+            </div>
+            <div class="summary-box">
+              <span>COINS</span>
+              <strong id="overCoins">0</strong>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="raceAgainBtn" class="primary-btn" type="button">RACE AGAIN</button>
+            <button id="overMenuBtn" class="secondary-btn" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Overlay -->
+      <div id="settings" class="overlay hidden">
+        <div class="modal-card settings-card">
+          <h2>SETTINGS</h2>
+          <div class="settings-list">
+            <div class="setting-row">
+              <div>
+                <strong>Master Audio</strong>
+                <small>Toggle all game audio</small>
+              </div>
+              <button id="settingMasterSound" class="toggle-btn on" type="button">ON</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Racing Music</strong>
+                <small>Background arcade synth track</small>
+              </div>
+              <button id="settingMusic" class="toggle-btn on" type="button">ON</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Sound Effects</strong>
+                <small>Engine, nitro, coins, crashes</small>
+              </div>
+              <button id="settingSfx" class="toggle-btn on" type="button">ON</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Touch Controls</strong>
+                <small>On-screen steering &amp; pedals</small>
+              </div>
+              <button id="settingTouch" class="toggle-btn on" type="button">SHOW</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Reset Records</strong>
+                <small>Clear saved high scores &amp; coins</small>
+              </div>
+              <button id="resetRecordsBtn" class="danger-btn" type="button">RESET</button>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="closeSettingsBtn" class="primary-btn" type="button">DONE</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="mobile-controls">
-      <button id="leftBtn">◀</button><button id="brakeBtn">BRAKE</button><button id="rightBtn">▶</button>
+
+    <div class="mobile-controls" id="mobileControls">
+      <div class="steer-group">
+        <button id="leftBtn" class="ctrl-btn steer" type="button" aria-label="Steer Left">◀</button>
+        <button id="rightBtn" class="ctrl-btn steer" type="button" aria-label="Steer Right">▶</button>
+      </div>
+      <div class="pedal-group">
+        <button id="brakeBtn" class="ctrl-btn brake" type="button">BRAKE</button>
+        <button id="accelBtn" class="ctrl-btn gas" type="button">GAS</button>
+        <button id="nitroBtn" class="ctrl-btn nitro" type="button">⚡ NITRO</button>
+      </div>
     </div>
-    <footer>Use arrow keys or A/D to steer. Avoid opponent bikes and survive!</footer>
+
+    <footer>
+      <span><strong>Controls:</strong> ←/→ or A/D to Steer · ↑/↓ or W/S for Gas/Brake · Space/Shift for Nitro · Esc to Pause</span>
+    </footer>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
