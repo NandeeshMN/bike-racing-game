@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turbo Rider - Bike Racing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-container">
+    <header>
+      <h1>🏍 TURBO RIDER</h1>
+      <p>Choose your challenge. Own the road.</p>
+    </header>
+    <section class="hud">
+      <div>SCORE <span id="score">0</span></div>
+      <div>DISTANCE <span id="distance">0 m</span></div>
+      <div>SPEED <span id="speed">0 km/h</span></div>
+    </section>
+    <div class="game-area">
+      <canvas id="gameCanvas" width="500" height="700"></canvas>
+      <div id="menu" class="overlay">
+        <h2>READY TO RACE?</h2><p>Select difficulty</p>
+        <button onclick="startGame('easy')">EASY</button>
+        <button onclick="startGame('medium')">MEDIUM</button>
+        <button onclick="startGame('hard')">HARD</button>
+      </div>
+      <div id="gameOver" class="overlay hidden">
+        <h2>RACE OVER!</h2><p id="finalScore">Score: 0</p>
+        <button onclick="startGame(currentLevel)">RACE AGAIN</button>
+        <button onclick="showMenu()">MAIN MENU</button>
+      </div>
+      <button id="pauseBtn" class="pause hidden" onclick="togglePause()">Ⅱ</button>
+      <div id="paused" class="overlay hidden">
+        <h2>PAUSED</h2>
+        <button onclick="togglePause()">RESUME</button>
+        <button onclick="showMenu()">MAIN MENU</button>
+      </div>
+    </div>
+    <div class="mobile-controls">
+      <button id="leftBtn">◀</button><button id="brakeBtn">BRAKE</button><button id="rightBtn">▶</button>
+    </div>
+    <footer>Use arrow keys or A/D to steer. Avoid opponent bikes and survive!</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

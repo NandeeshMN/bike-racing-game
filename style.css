@@ -1,0 +1,21 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:#10141e;color:white;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:20px}
+.game-container{width:100%;max-width:550px;text-align:center}
+header{margin-bottom:18px}
+header h1{color:#ffb800;font-size:32px;letter-spacing:3px}
+header p{color:#aab2c2;margin-top:8px}
+.hud{display:flex;justify-content:space-around;background:#202839;padding:14px 5px;border-radius:10px 10px 0 0;font-size:12px;font-weight:bold}
+.hud span{display:block;color:#ffbf32;font-size:19px;margin-top:6px}
+.game-area{position:relative;width:100%;background:#222;overflow:hidden}
+canvas{width:100%;display:block;height:auto}
+.overlay{position:absolute;inset:0;background:rgba(10,15,25,.88);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:20px}
+.overlay h2{color:#ffbd2f;font-size:30px}
+.overlay p{color:#ddd}
+.overlay button{width:190px;padding:13px;border:none;border-radius:7px;background:#ffb800;color:#171717;font-weight:bold;font-size:15px;cursor:pointer}
+.overlay button:hover{background:white}
+.hidden{display:none!important}
+.pause{position:absolute;top:12px;right:12px;border:none;border-radius:6px;background:#ffb800;padding:10px 15px;font-size:18px;cursor:pointer}
+.mobile-controls{display:flex;justify-content:space-around;align-items:center;padding:15px;background:#202839}
+.mobile-controls button{padding:14px 25px;background:#ffb800;border:none;border-radius:8px;font-weight:bold;touch-action:none}
+footer{color:#aab2c2;font-size:12px;padding:15px}
+@media(max-width:500px){body{padding:8px}header h1{font-size:25px}.hud{font-size:10px}.hud span{font-size:16px}}
